@@ -1,1 +1,527 @@
-<�s�Dw
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parc automobile et engins</title>
+<style>
+  :root{
+    --bg:#f5f5f2; --surface:#ffffff; --line:#e2e2dd; --ink:#16181a; --muted:#666b6f;
+    --accent:#1d4d3a; --accent-ink:#ffffff; --warn:#8a4b00; --warn-bg:#fbf1df; --bad:#8f1d12; --bad-bg:#fbe7e3;
+    --radius:10px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--ink);
+    font:15px/1.45 "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+    font-variant-numeric:tabular-nums;
+  }
+  button,input,select{font:inherit;color:inherit}
+  a{color:inherit}
+
+  .top{position:sticky; top:0; z-index:20; background:#0d3324; color:#eef4ee}
+  .top .wrap{max-width:1180px; margin:0 auto; padding:14px 32px; display:flex; align-items:center; gap:24px}
+  .top .logo{display:flex; align-items:center; gap:10px; font-weight:650; letter-spacing:.01em}
+  .top nav{margin-left:auto; display:flex; gap:22px}
+  .top a{color:#cfe0d4; text-decoration:none; font-size:14px}
+  .top a:hover{color:#fff}
+  .hero{background:#0d3324; color:#f2f7f2; padding:64px 32px 72px}
+  .hero .wrap{max-width:1180px; margin:0 auto; display:grid; grid-template-columns:1.05fr .95fr; gap:56px; align-items:center}
+  .hero h1{font-size:46px; line-height:1.1; letter-spacing:-.02em; margin:0 0 18px; font-weight:650}
+  .hero p.lead{font-size:17px; line-height:1.5; color:#bcd3c3; margin:0 0 28px; max-width:44ch}
+  .hero .cta{display:flex; gap:12px; align-items:center; flex-wrap:wrap}
+  .btn.light{background:#f4f8f4; color:#0d3324; border-color:#f4f8f4; font-weight:600}
+  .btn.light:hover{background:#e6efe7}
+  .btn.outline{background:transparent; color:#dfeee2; border-color:#3c6350}
+  .btn.outline:hover{background:#134030}
+  .hero .facts{display:flex; gap:40px; margin-top:40px}
+  .hero .facts b{display:block; font-size:28px; font-weight:650; letter-spacing:-.02em}
+  .hero .facts span{font-size:13px; color:#9db9a7}
+  .preview{background:#fff; color:#16181a; border-radius:14px; padding:16px; box-shadow:0 24px 60px rgba(0,0,0,.28); transform:rotate(.6deg)}
+  .preview h3{margin:0 0 10px; font-size:13px; font-weight:600; color:#666b6f}
+  .preview table{border:0; font-size:12.5px}
+  .preview th{background:#f4f6f3; font-size:11.5px}
+  .preview td,.preview th{padding:8px 10px}
+  .hero .badge{font-size:11px; padding:2px 7px}
+  .section-note{max-width:1180px; margin:34px auto 0; padding:0 32px; color:var(--muted); font-size:13px}
+
+  .shell{display:grid; grid-template-columns:232px 1fr; min-height:100vh}
+  .side{background:var(--surface); border-right:1px solid var(--line); padding:22px 14px; position:sticky; top:0; height:100vh}
+  .brand{display:flex; gap:10px; align-items:center; padding:0 8px 22px}
+  .brand svg{flex:none}
+  .brand b{font-size:14px; font-weight:600; letter-spacing:.01em}
+  .brand span{display:block; font-size:12px; color:var(--muted)}
+  nav a{display:flex; align-items:center; gap:10px; padding:9px 10px; border-radius:8px; text-decoration:none; font-size:14px}
+  nav a:hover{background:#eeeee9}
+  nav a[aria-current="page"]{background:#e7ede9; color:var(--accent); font-weight:600}
+  nav a svg{opacity:.75}
+  nav a[aria-current="page"] svg{opacity:1}
+  .nav-count{margin-left:auto; font-size:12px; color:var(--muted)}
+
+  main{padding:26px 32px 60px; max-width:1180px}
+  header.page{display:flex; align-items:flex-start; gap:16px; margin-bottom:20px}
+  header.page h1{font-size:22px; margin:0; font-weight:650; letter-spacing:-.01em}
+  header.page p{margin:4px 0 0; color:var(--muted); font-size:13.5px}
+  .grow{flex:1}
+
+  .btn{border:1px solid var(--line); background:var(--surface); border-radius:8px; padding:8px 13px; cursor:pointer; text-decoration:none; display:inline-block}
+  .btn:hover{background:#f0f0ec}
+  .btn.primary{background:var(--accent); color:var(--accent-ink); border-color:var(--accent)}
+  .btn.primary:hover{background:#173d2e}
+  .btn.ghost{border-color:transparent; background:transparent; color:var(--muted)}
+  .btn.small{padding:5px 9px; font-size:13px}
+  :focus-visible{outline:2px solid var(--accent); outline-offset:2px}
+
+  .toolbar{display:flex; gap:12px; align-items:center; margin-bottom:14px}
+  .search{flex:1; max-width:340px; position:relative}
+  .search input{width:100%; padding:8px 12px 8px 32px; border:1px solid var(--line); border-radius:8px; background:var(--surface)}
+  .search svg{position:absolute; left:10px; top:9px; opacity:.5}
+  select.filter{padding:8px 10px; border:1px solid var(--line); border-radius:8px; background:var(--surface)}
+
+  table{width:100%; border-collapse:collapse; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); overflow:hidden}
+  th,td{text-align:left; padding:10px 14px; border-bottom:1px solid var(--line); font-size:14px; white-space:nowrap}
+  th{font-size:12.5px; font-weight:600; color:var(--muted); background:#fafaf7}
+  tbody tr:last-child td{border-bottom:0}
+  tbody tr.clickable{cursor:pointer}
+  tbody tr.clickable:hover{background:#f4f6f4}
+  tbody tr[aria-selected="true"]{background:#eaf0ec}
+  td.num,th.num{text-align:right}
+  td.wrap{white-space:normal}
+  .sub{color:var(--muted); font-size:12.5px}
+  .chev{opacity:.35}
+
+  .badge{display:inline-block; padding:2px 8px; border-radius:999px; font-size:12px; font-weight:600}
+  .badge.bad{background:var(--bad-bg); color:var(--bad)}
+  .badge.warn{background:var(--warn-bg); color:var(--warn)}
+
+  .panel{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:18px 20px; margin-top:18px}
+  .panel h2{font-size:15px; margin:0 0 12px; font-weight:650}
+  dl.kv{display:grid; grid-template-columns:170px 1fr; gap:8px 16px; margin:0}
+  dl.kv dt{color:var(--muted); font-size:13px}
+  dl.kv dd{margin:0; font-size:14px}
+
+  .empty{padding:36px 20px; text-align:center; color:var(--muted); background:var(--surface); border:1px solid var(--line); border-radius:var(--radius)}
+  .empty p{margin:0 0 12px}
+
+  .stats{display:flex; gap:36px; margin:0 0 18px; flex-wrap:wrap}
+  .stat b{display:block; font-size:26px; font-weight:650; letter-spacing:-.02em}
+  .stat span{font-size:13px; color:var(--muted)}
+
+  dialog{border:1px solid var(--line); border-radius:12px; padding:0; width:min(560px, 92vw); background:var(--surface)}
+  dialog::backdrop{background:rgba(20,22,20,.35)}
+  .dlg-head{display:flex; align-items:center; padding:16px 20px; border-bottom:1px solid var(--line)}
+  .dlg-head h2{margin:0; font-size:16px; font-weight:650}
+  .dlg-body{padding:18px 20px; display:grid; grid-template-columns:1fr 1fr; gap:14px 16px}
+  .field{display:flex; flex-direction:column; gap:6px}
+  .field.full{grid-column:1 / -1}
+  .field label{font-size:13px; color:var(--muted)}
+  .field input,.field select{padding:8px 10px; border:1px solid var(--line); border-radius:8px; background:#fff}
+  .field .err{color:var(--bad); font-size:12.5px; display:none}
+  .field.invalid input{border-color:var(--bad)}
+  .field.invalid .err{display:block}
+  .dlg-foot{display:flex; justify-content:flex-end; gap:10px; padding:14px 20px; border-top:1px solid var(--line)}
+
+  @media (max-width:960px){
+    .hero{padding:44px 20px 52px}
+    .hero .wrap{grid-template-columns:1fr; gap:36px}
+    .hero h1{font-size:34px}
+    .preview{transform:none}
+    .top .wrap{padding:12px 18px}
+    .top nav{gap:14px}
+    .hero .facts{gap:26px}
+    .section-note{padding:0 16px}
+  }
+  @media (max-width:820px){
+    .shell{grid-template-columns:1fr}
+    .side{position:static; height:auto; border-right:0; border-bottom:1px solid var(--line); display:flex; gap:8px; align-items:center; padding:12px; overflow-x:auto}
+    .brand{padding:0 8px 0 0; white-space:nowrap}
+    .brand span{display:none}
+    nav{display:flex; gap:4px}
+    nav a{white-space:nowrap}
+    .nav-count{display:none}
+    main{padding:18px 16px 48px}
+    .dlg-body{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="logo">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#a9d9b8" stroke-width="1.6" aria-hidden="true"><path d="M3 16h18M5 16v-3l2-4h10l2 4v3"/><circle cx="8" cy="17.5" r="1.6"/><circle cx="16" cy="17.5" r="1.6"/></svg>
+      Parc et engins
+    </div>
+    <nav aria-label="Navigation principale">
+      <a href="#features">Fonctionnalités</a>
+      <a href="#app">Tableau de bord</a>
+      <a href="https://github.com/vcherif15/parc-auto" target="_blank" rel="noopener">Code source</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <h1>Le parc automobile de votre commune, sous contrôle</h1>
+      <p class="lead">Véhicules et engins, carburant, entretien et échéances réunis dans un tableau clair. Rien à installer, la fiche d'un véhicule s'ouvre d'un clic.</p>
+      <div class="cta">
+        <a class="btn light" href="#app">Ouvrir le tableau de bord</a>
+        <a class="btn outline" href="#echeances">Voir les échéances à venir</a>
+      </div>
+      <div class="facts">
+        <div><b id="heroParc">10</b><span>véhicules et engins</span></div>
+        <div><b id="heroEntretien">5</b><span>interventions enregistrées</span></div>
+        <div><b id="heroEch">0</b><span>échéances sous 30 jours</span></div>
+      </div>
+    </div>
+    <div class="preview" aria-hidden="true">
+      <h3>Dernières lignes du parc</h3>
+      <table>
+        <thead><tr><th>Véhicule</th><th>Chauffeur</th><th>Situation</th><th>Alerte</th></tr></thead>
+        <tbody>
+          <tr><td>Dacia Duster</td><td>A. Benali</td><td>En service</td><td><span class="badge warn">Échéance proche</span></td></tr>
+          <tr><td>Hyundai H-1</td><td>S. Lakhdar</td><td>À l'entretien</td><td></td></tr>
+          <tr><td>Renault Trafic</td><td>non affecté</td><td>Immobilisé</td><td><span class="badge bad">Échéance expirée</span></td></tr>
+          <tr><td>Caterpillar 950</td><td>K. Amrani</td><td>En service</td><td></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+<p class="section-note" id="features">Le tableau de bord ci-dessous s'ouvre directement, sans compte. Vos ajouts restent dans le navigateur de cet appareil.</p>
+
+<div class="shell" id="app">
+  <aside class="side">
+    <div class="brand">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1d4d3a" stroke-width="1.6" aria-hidden="true"><path d="M3 16h18M5 16v-3l2-4h10l2 4v3"/><circle cx="8" cy="17.5" r="1.6"/><circle cx="16" cy="17.5" r="1.6"/></svg>
+      <div><b>Parc automobile</b><span>Collectivité territoriale</span></div>
+    </div>
+    <nav aria-label="Sections">
+      <a href="#parc" data-view="parc"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 16h18M5 16v-3l2-4h10l2 4v3"/><circle cx="8" cy="17.5" r="1.6"/><circle cx="16" cy="17.5" r="1.6"/></svg>Parc<span class="nav-count" id="countParc"></span></a>
+      <a href="#carburant" data-view="carburant"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 20V5a1 1 0 0 1 1-1h7a1 1 0 0 1 1 1v15M4 12h9M16 8l3 3v7a2 2 0 0 1-2 2h-1"/></svg>Carburant</a>
+      <a href="#entretien" data-view="entretien"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14.5 6.5a4 4 0 0 0-5.6 4.9L4 16.3V20h3.7l4.9-4.9a4 4 0 0 0 4.9-5.6l-2.6 2.6-2.3-2.3z"/></svg>Entretien</a>
+      <a href="#echeances" data-view="echeances"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3.5v3M16 3.5v3"/></svg>Échéances<span class="nav-count" id="countEch"></span></a>
+    </nav>
+  </aside>
+
+  <main id="main"></main>
+</div>
+
+<dialog id="dlg">
+  <form id="vehForm" novalidate>
+    <div class="dlg-head"><h2>Ajouter un véhicule</h2></div>
+    <div class="dlg-body">
+      <div class="field" id="f-immat"><label for="immat">Immatriculation</label><input id="immat" name="immat" placeholder="12345-116-19" required><span class="err">Indiquez une immatriculation.</span></div>
+      <div class="field"><label for="genre">Catégorie</label><select id="genre" name="genre"><option>Véhicule</option><option>Engin</option></select></div>
+      <div class="field"><label for="marque">Marque</label><input id="marque" name="marque" required></div>
+      <div class="field"><label for="modele">Modèle</label><input id="modele" name="modele" required></div>
+      <div class="field"><label for="annee">Année</label><input id="annee" name="annee" type="number" min="1970" max="2030" value="2020"></div>
+      <div class="field"><label for="energie">Énergie</label><select id="energie" name="energie"><option>Gasoil</option><option>Essence</option><option>GPL</option></select></div>
+      <div class="field"><label for="km">Kilométrage ou heures</label><input id="km" name="km" type="number" min="0" value="0"></div>
+      <div class="field"><label for="chauffeur">Chauffeur</label><input id="chauffeur" name="chauffeur"></div>
+      <div class="field"><label for="assurance">Fin d'assurance</label><input id="assurance" name="assurance" type="date"></div>
+      <div class="field"><label for="visite">Fin de visite technique</label><input id="visite" name="visite" type="date"></div>
+    </div>
+    <div class="dlg-foot">
+      <button type="button" class="btn ghost" id="cancelDlg">Annuler</button>
+      <button type="submit" class="btn primary">Ajouter au parc</button>
+    </div>
+  </form>
+</dialog>
+
+<script>
+(function(){
+  "use strict";
+  var KEY = "parc-auto-ct-v1";
+  var TODAY = new Date("2027-01-01T00:00:00");
+  var seed = {
+    vehicules: [
+      {id:"v1", immat:"45821-116-19", genre:"Véhicule", marque:"Dacia", modele:"Duster", annee:2021, energie:"Gasoil", km:64230, chauffeur:"A. Benali", statut:"En service", assurance:"2027-02-14", visite:"2027-01-20"},
+      {id:"v2", immat:"10237-116-19", genre:"Véhicule", marque:"Renault", modele:"Symbol", annee:2018, energie:"Essence", km:118400, chauffeur:"M. Kaddour", statut:"En service", assurance:"2027-06-30", visite:"2027-05-11"},
+      {id:"v3", immat:"77410-116-19", genre:"Véhicule", marque:"Hyundai", modele:"H-1", annee:2016, energie:"Gasoil", km:203110, chauffeur:"S. Lakhdar", statut:"À l'entretien", assurance:"2027-03-09", visite:"2026-12-15"},
+      {id:"v4", immat:"30982-116-19", genre:"Véhicule", marque:"Toyota", modele:"Hilux", annee:2019, energie:"Gasoil", km:98750, chauffeur:"R. Hamdi", statut:"En service", assurance:"2027-09-01", visite:"2027-04-22"},
+      {id:"v5", immat:"66104-116-19", genre:"Véhicule", marque:"Renault", modele:"Trafic", annee:2014, energie:"Gasoil", km:265900, chauffeur:"non affecté", statut:"Immobilisé", assurance:"2027-01-11", visite:"2026-11-28"},
+      {id:"v6", immat:"/AUCUN/", genre:"Engin", marque:"Caterpillar", modele:"Chargeuse 950", annee:2015, energie:"Gasoil", km:7840, chauffeur:"K. Amrani", statut:"En service", assurance:"2027-05-19", visite:"2027-02-02"},
+      {id:"v7", immat:"/AUCUN/", genre:"Engin", marque:"Komatsu", modele:"Niveleuse GD655", annee:2012, energie:"Gasoil", km:11230, chauffeur:"Y. Belkacem", statut:"Immobilisé", assurance:"2027-04-07", visite:"2027-03-18"},
+      {id:"v8", immat:"88452-116-19", genre:"Engin", marque:"Sonacome", modele:"Camion benne 12 t", annee:2017, energie:"Gasoil", km:143600, chauffeur:"O. Saïdi", statut:"En service", assurance:"2027-08-23", visite:"2027-06-04"},
+      {id:"v9", immat:"/AUCUN/", genre:"Engin", marque:"JCB", modele:"Rétro-chargeuse 3CX", annee:2013, energie:"Gasoil", km:9020, chauffeur:"H. Meziane", statut:"À l'entretien", assurance:"2027-02-27", visite:"2027-01-08"},
+      {id:"v10", immat:"21906-116-19", genre:"Véhicule", marque:"Peugeot", modele:"Partner", annee:2012, energie:"Gasoil", km:301220, chauffeur:"non affecté", statut:"En service", assurance:"2026-12-20", visite:"2026-10-30"}
+    ],
+    carburant: [
+      {id:"c1", date:"2026-12-28", vehicule:"v1", litres:38, montant:1370, km:64230},
+      {id:"c2", date:"2026-12-27", vehicule:"v4", litres:52, montant:1870, km:98750},
+      {id:"c3", date:"2026-12-24", vehicule:"v8", litres:120, montant:4320, km:143600},
+      {id:"c4", date:"2026-12-21", vehicule:"v2", litres:30, montant:1080, km:118400},
+      {id:"c5", date:"2026-12-18", vehicule:"v1", litres:41, montant:1480, km:63790},
+      {id:"c6", date:"2026-12-15", vehicule:"v6", litres:95, montant:3420, km:7840}
+    ],
+    entretien: [
+      {id:"e1", date:"2026-12-29", vehicule:"v3", nature:"Réparation boîte de vitesses", cout:48000, km:203110, statut:"En cours"},
+      {id:"e2", date:"2026-12-20", vehicule:"v1", nature:"Vidange et filtres", cout:6500, km:64230, statut:"Terminé"},
+      {id:"e3", date:"2026-12-11", vehicule:"v9", nature:"Vérin hydraulique", cout:21000, km:9020, statut:"En cours"},
+      {id:"e4", date:"2026-11-30", vehicule:"v4", nature:"Plaquettes de frein", cout:9800, km:98750, statut:"Terminé"},
+      {id:"e5", date:"2026-11-14", vehicule:"v8", nature:"Contrôle des freins et pneus", cout:3200, km:142900, statut:"Terminé"}
+    ]
+  };
+
+  function load(){
+    try{
+      var raw = localStorage.getItem(KEY);
+      if(raw) return JSON.parse(raw);
+    }catch(e){}
+    return JSON.parse(JSON.stringify(seed));
+  }
+  var db = load();
+  function save(){ try{ localStorage.setItem(KEY, JSON.stringify(db)); }catch(e){} }
+
+  function fmtDate(iso){
+    if(!iso) return "non renseignée";
+    var p = iso.split("-"); return p[2] + "/" + p[1] + "/" + p[0];
+  }
+  function fmtNum(n){ return (n||0).toLocaleString("fr-FR"); }
+  function fmtDA(n){ return fmtNum(n) + " DA"; }
+  function daysUntil(iso){
+    if(!iso) return null;
+    var d = new Date(iso + "T00:00:00");
+    return Math.round((d - TODAY) / 86400000);
+  }
+  function vehicleById(id){ return db.vehicules.filter(function(v){return v.id===id;})[0]; }
+  function label(v){ return v.marque + " " + v.modele; }
+  function echStatus(iso){
+    var d = daysUntil(iso);
+    if(d === null) return {text:"Non renseignée", cls:"", d:null};
+    if(d < 0) return {text:"Expirée", cls:"bad", d:d};
+    if(d <= 30) return {text:"Dans " + d + " j", cls:"bad", d:d};
+    if(d <= 90) return {text:"Dans " + d + " j", cls:"warn", d:d};
+    return {text:"Valide", cls:"", d:d};
+  }
+  function echeancesList(){
+    var out = [];
+    db.vehicules.forEach(function(v){
+      [["Assurance", v.assurance], ["Visite technique", v.visite]].forEach(function(pair){
+        var d = daysUntil(pair[1]);
+        if(d === null) return;
+        if(d <= 90) out.push({vehicule:v, type:pair[0], date:pair[1], d:d});
+      });
+    });
+    out.sort(function(a,b){ return a.d - b.d; });
+    return out;
+  }
+
+  var ICON = {
+    search:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>',
+    chev:'<svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 6l6 6-6 6"/></svg>'
+  };
+
+  var state = { view:"parc", q:"", statut:"", genre:"", selected:null };
+
+  function currentRoute(){
+    var h = location.hash.replace("#","");
+    var parts = h.split("?");
+    var view = parts[0] || "parc";
+    var params = new URLSearchParams(parts[1] || "");
+    state.view = ["parc","carburant","entretien","echeances"].indexOf(view) >= 0 ? view : "parc";
+    state.q = params.get("q") || "";
+    state.statut = params.get("statut") || "";
+    state.genre = params.get("genre") || "";
+    state.selected = params.get("id") || null;
+  }
+  function setRoute(patch){
+    var p = new URLSearchParams();
+    var next = Object.assign({}, state, patch);
+    if(next.q) p.set("q", next.q);
+    if(next.statut) p.set("statut", next.statut);
+    if(next.genre) p.set("genre", next.genre);
+    if(next.selected) p.set("id", next.selected);
+    var qs = p.toString();
+    location.hash = "#" + next.view + (qs ? "?" + qs : "");
+  }
+
+  function el(html){ var t = document.createElement("template"); t.innerHTML = html.trim(); return t.content.firstElementChild; }
+
+  function viewParc(){
+    var list = db.vehicules.filter(function(v){
+      var t = (v.immat + " " + v.marque + " " + v.modele + " " + v.chauffeur).toLowerCase();
+      if(state.q && t.indexOf(state.q.toLowerCase()) < 0) return false;
+      if(state.statut && v.statut !== state.statut) return false;
+      if(state.genre && v.genre !== state.genre) return false;
+      return true;
+    });
+    var sel = state.selected ? vehicleById(state.selected) : null;
+
+    var rows = list.map(function(v){
+      var alerte = "";
+      var ea = daysUntil(v.assurance), ev = daysUntil(v.visite);
+      if(ea < 0 || ev < 0) alerte = '<span class="badge bad">Échéance expirée</span>';
+      else if(ea <= 30 || ev <= 30) alerte = '<span class="badge warn">Échéance proche</span>';
+      return '<tr class="clickable" data-id="' + v.id + '" aria-selected="' + (state.selected === v.id) + '">' +
+        '<td><b>' + v.marque + ' ' + v.modele + '</b><div class="sub">' + (v.immat === "/AUCUN/" ? "Sans immatriculation" : v.immat) + '</div></td>' +
+        '<td>' + v.genre + '</td>' +
+        '<td>' + v.annee + '</td>' +
+        '<td class="num">' + fmtNum(v.km) + '</td>' +
+        '<td>' + v.chauffeur + '</td>' +
+        '<td>' + v.statut + '</td>' +
+        '<td>' + alerte + '</td>' +
+        '<td class="chev">' + ICON.chev + '</td>' +
+      '</tr>';
+    }).join("");
+
+    var detail = "";
+    if(sel){
+      var ea = echStatus(sel.assurance), ev = echStatus(sel.visite);
+      detail = '<section class="panel" aria-label="Fiche du véhicule">' +
+        '<h2>' + label(sel) + '</h2>' +
+        '<dl class="kv">' +
+          '<dt>Immatriculation</dt><dd>' + (sel.immat === "/AUCUN/" ? "Sans immatriculation" : sel.immat) + '</dd>' +
+          '<dt>Catégorie</dt><dd>' + sel.genre + '</dd>' +
+          '<dt>Année</dt><dd>' + sel.annee + '</dd>' +
+          '<dt>Énergie</dt><dd>' + sel.energie + '</dd>' +
+          '<dt>' + (sel.genre === "Engin" ? "Heures d'utilisation" : "Kilométrage") + '</dt><dd>' + fmtNum(sel.km) + '</dd>' +
+          '<dt>Chauffeur</dt><dd>' + sel.chauffeur + '</dd>' +
+          '<dt>Situation</dt><dd>' + sel.statut + '</dd>' +
+          '<dt>Assurance</dt><dd>' + fmtDate(sel.assurance) + ' (' + ea.text + ')</dd>' +
+          '<dt>Visite technique</dt><dd>' + fmtDate(sel.visite) + ' (' + ev.text + ')</dd>' +
+        '</dl>' +
+        '<p style="margin-top:14px"><button class="btn small" data-close-detail>Fermer la fiche</button></p>' +
+      '</section>';
+    }
+
+    var wrap = el('<div>' +
+      '<header class="page">' +
+        '<div class="grow"><h1>Parc automobile et engins</h1><p>' + db.vehicules.length + ' véhicules et engins inscrits</p></div>' +
+        '<button class="btn primary" id="addBtn">Ajouter un véhicule</button>' +
+      '</header>' +
+      '<div class="toolbar">' +
+        '<div class="search">' + ICON.search + '<input id="q" type="search" placeholder="Immatriculation, marque, chauffeur" value="' + (state.q.replace(/"/g,"&quot;")) + '" aria-label="Rechercher"></div>' +
+        '<select class="filter" id="fGenre" aria-label="Catégorie"><option value="">Toutes catégories</option><option' + (state.genre==="Véhicule"?" selected":"") + '>Véhicule</option><option' + (state.genre==="Engin"?" selected":"") + '>Engin</option></select>' +
+        '<select class="filter" id="fStatut" aria-label="Situation"><option value="">Toutes situations</option><option' + (state.statut==="En service"?" selected":"") + '>En service</option><option' + (state.statut==="À l\'entretien"?" selected":"") + '>À l\'entretien</option><option' + (state.statut==="Immobilisé"?" selected":"") + '>Immobilisé</option></select>' +
+      '</div>' +
+      (list.length
+        ? '<table><thead><tr><th>Véhicule</th><th>Catégorie</th><th>Année</th><th class="num">Km ou heures</th><th>Chauffeur</th><th>Situation</th><th>Alerte</th><th></th></tr></thead><tbody>' + rows + '</tbody></table>'
+        : '<div class="empty"><p>Aucun véhicule ne correspond à ces filtres.</p><button class="btn" id="clearFilters">Effacer les filtres</button></div>') +
+      detail +
+    '</div>');
+
+    wrap.querySelector("#addBtn").addEventListener("click", openDialog);
+    var q = wrap.querySelector("#q");
+    q.addEventListener("input", debounce(function(){ setRoute({q:q.value, selected:null}); }, 180));
+    wrap.querySelector("#fGenre").addEventListener("change", function(e){ setRoute({genre:e.target.value, selected:null}); });
+    wrap.querySelector("#fStatut").addEventListener("change", function(e){ setRoute({statut:e.target.value, selected:null}); });
+    var cf = wrap.querySelector("#clearFilters");
+    if(cf) cf.addEventListener("click", function(){ setRoute({q:"", genre:"", statut:"", selected:null}); });
+    wrap.querySelectorAll("tbody tr").forEach(function(tr){
+      tr.addEventListener("click", function(){ setRoute({selected: tr.dataset.id}); });
+    });
+    var cd = wrap.querySelector("[data-close-detail]");
+    if(cd) cd.addEventListener("click", function(){ setRoute({selected:null}); });
+    return wrap;
+  }
+
+  function viewCarburant(){
+    var rows = db.carburant.slice().sort(function(a,b){ return b.date.localeCompare(a.date); });
+    var mois = "2026-12";
+    var litres = 0, cout = 0;
+    rows.forEach(function(c){ if(c.date.indexOf(mois) === 0){ litres += c.litres; cout += c.montant; } });
+    var body = rows.map(function(c){
+      var v = vehicleById(c.vehicule);
+      return '<tr><td>' + fmtDate(c.date) + '</td><td>' + (v ? label(v) + ' <span class="sub">' + (v.immat === "/AUCUN/" ? "" : v.immat) + '</span>' : "Véhicule supprimé") + '</td><td class="num">' + fmtNum(c.litres) + ' L</td><td class="num">' + fmtDA(c.montant) + '</td><td class="num">' + fmtNum(c.km) + '</td></tr>';
+    }).join("");
+    return el('<div>' +
+      '<header class="page"><div class="grow"><h1>Carburant</h1><p>Décembre 2026</p></div></header>' +
+      '<div class="stats">' +
+        '<div class="stat"><b>' + fmtNum(litres) + ' L</b><span>Consommés en décembre</span></div>' +
+        '<div class="stat"><b>' + fmtNum(cout) + ' DA</b><span>Dépense en décembre</span></div>' +
+      '</div>' +
+      '<table><thead><tr><th>Date</th><th>Véhicule</th><th class="num">Litres</th><th class="num">Montant</th><th class="num">Km ou heures</th></tr></thead><tbody>' + body + '</tbody></table>' +
+    '</div>');
+  }
+
+  function viewEntretien(){
+    var rows = db.entretien.slice().sort(function(a,b){ return b.date.localeCompare(a.date); }).map(function(e){
+      var v = vehicleById(e.vehicule);
+      return '<tr><td>' + fmtDate(e.date) + '</td><td>' + (v ? label(v) : "Véhicule supprimé") + '</td><td class="wrap">' + e.nature + '</td><td class="num">' + fmtDA(e.cout) + '</td><td class="num">' + fmtNum(e.km) + '</td><td>' + e.statut + '</td></tr>';
+    }).join("");
+    var enCours = db.entretien.filter(function(e){ return e.statut === "En cours"; }).length;
+    return el('<div>' +
+      '<header class="page"><div class="grow"><h1>Entretien</h1><p>' + enCours + ' intervention' + (enCours>1?"s":"") + ' en cours</p></div></header>' +
+      '<table><thead><tr><th>Date</th><th>Véhicule</th><th>Nature</th><th class="num">Coût</th><th class="num">Km ou heures</th><th>État</th></tr></thead><tbody>' + rows + '</tbody></table>' +
+    '</div>');
+  }
+
+  function viewEcheances(){
+    var list = echeancesList();
+    var body = list.map(function(x){
+      var st = echStatus(x.date);
+      var badge = st.cls ? '<span class="badge ' + st.cls + '">' + st.text + '</span>' : '';
+      return '<tr><td>' + x.type + '</td><td>' + label(x.vehicule) + ' <span class="sub">' + (x.vehicule.immat === "/AUCUN/" ? "" : x.vehicule.immat) + '</span></td><td>' + fmtDate(x.date) + '</td><td>' + badge + '</td></tr>';
+    }).join("");
+    return el('<div>' +
+      '<header class="page"><div class="grow"><h1>Échéances</h1><p>Assurances et visites techniques des 90 prochains jours</p></div></header>' +
+      (list.length ? '<table><thead><tr><th>Document</th><th>Véhicule</th><th>Expire le</th><th>Délai</th></tr></thead><tbody>' + body + '</tbody></table>'
+                   : '<div class="empty"><p>Aucune échéance dans les 90 jours.</p></div>') +
+    '</div>');
+  }
+
+  var dlg = document.getElementById("dlg");
+  var form = document.getElementById("vehForm");
+  function openDialog(){
+    form.reset();
+    document.querySelectorAll(".field.invalid").forEach(function(f){ f.classList.remove("invalid"); });
+    dlg.showModal();
+  }
+  document.getElementById("cancelDlg").addEventListener("click", function(){ dlg.close(); });
+  form.addEventListener("submit", function(ev){
+    ev.preventDefault();
+    var fd = new FormData(form);
+    var immat = (fd.get("immat") || "").trim();
+    var marque = (fd.get("marque") || "").trim();
+    var ok = true;
+    document.getElementById("f-immat").classList.toggle("invalid", !immat);
+    if(!immat) ok = false;
+    if(!marque) ok = false;
+    if(!ok) return;
+    db.vehicules.unshift({
+      id: "v" + Date.now(),
+      immat: immat,
+      genre: fd.get("genre"), marque: marque, modele: (fd.get("modele") || "").trim(),
+      annee: Number(fd.get("annee")) || new Date().getFullYear(),
+      energie: fd.get("energie"), km: Number(fd.get("km")) || 0,
+      chauffeur: (fd.get("chauffeur") || "").trim() || "non affecté",
+      statut: "En service", assurance: fd.get("assurance") || "", visite: fd.get("visite") || ""
+    });
+    save(); dlg.close(); render(); heroStats();
+  });
+
+  function debounce(fn, ms){ var t; return function(){ clearTimeout(t); t = setTimeout(fn, ms); }; }
+
+  function render(){
+    document.querySelectorAll("nav a[data-view]").forEach(function(a){
+      a.setAttribute("aria-current", a.dataset.view === state.view ? "page" : "false");
+    });
+    document.getElementById("countParc").textContent = db.vehicules.length;
+    var nb = echeancesList().filter(function(x){ return x.d <= 30; }).length;
+    document.getElementById("countEch").textContent = nb || "";
+    var main = document.getElementById("main");
+    main.innerHTML = "";
+    main.appendChild(state.view === "parc" ? viewParc()
+      : state.view === "carburant" ? viewCarburant()
+      : state.view === "entretien" ? viewEntretien()
+      : viewEcheances());
+  }
+
+  function heroStats(){
+    var p = document.getElementById("heroParc");
+    if(p) p.textContent = db.vehicules.length;
+    var e = document.getElementById("heroEntretien");
+    if(e) e.textContent = db.entretien.length;
+    var x = document.getElementById("heroEch");
+    if(x) x.textContent = echeancesList().filter(function(k){ return k.d <= 30; }).length;
+  }
+
+  window.addEventListener("hashchange", function(){ currentRoute(); render(); });
+  currentRoute(); render(); heroStats();
+})();
+</script>
+</body>
+</html>
